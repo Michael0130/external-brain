@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+prefix=${3%/}
+target='/Applications/External Brain.app/Contents/MacOS/external-brain-mcp'
+link="$prefix/usr/local/bin/external-brain-mcp"
+if [ -e "$link" ] || [ -L "$link" ]; then
+    if [ -L "$link" ] && [ "$(/usr/bin/readlink "$link")" = "$target" ]; then
+        exit 0
+    fi
+    echo "External Brain: $link is already in use." >&2
+    exit 1
+fi
+test -x "$prefix$target"
+/bin/mkdir -p "$prefix/usr/local/bin"
+/bin/ln -s "$target" "$link"

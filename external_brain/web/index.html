@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="__MODE__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="eb-key" content="__KEY__" />
+    <meta name="color-scheme" content="dark" />
+    <title>External Brain</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/ui.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <button id="back" data-a="back" aria-label="返回列表"></button>
+        <svg
+          class="logo"
+          width="26"
+          height="26"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            id="half"
+            d="M14 8a4 4 0 0 0-7.9-1 5 5 0 0 0-2.5 8.6A5 5 0 0 0 6.4 24a4 4 0 0 0 7.6.1V8M6.1 7A4 4 0 0 0 10 11M6.4 24A4 4 0 0 1 10 20M14 15.5h-3a4 4 0 0 1-3.5-2"
+          />
+          <use href="#half" transform="translate(32 0) scale(-1 1)" />
+        </svg>
+        <strong class="brand">External Brain</strong>
+        <div class="trail"></div>
+        <div id="recordTools" class="row"></div>
+        <div id="actions" class="row">
+          <button class="icon" data-a="guide" title="接入教程" aria-label="接入教程"></button>
+          <button class="icon" id="update" hidden data-a="update" title="检查更新" aria-label="检查更新"></button>
+        </div>
+      </div>
+      <div id="reader"></div>
+    </main>
+    <section id="workspace" aria-label="项目工作区">
+      <div
+        id="split"
+        role="separator"
+        aria-label="调整项目列表宽度"
+        aria-orientation="vertical"
+        aria-valuemin="320"
+        aria-valuemax="640"
+        aria-valuenow="420"
+        tabindex="0"
+      ></div>
+      <div class="top">
+        <nav></nav>
+        <div class="grow"></div>
+        <div id="utils" class="row"></div>
+      </div>
+      <div id="project"></div>
+      <div id="search" hidden></div>
+      <div id="list"></div>
+    </section>
+    <div id="menu" hidden></div>
+    <dialog></dialog>
+    <output hidden></output>
+  </body>
+</html>

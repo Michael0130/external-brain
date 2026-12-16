@@ -1,0 +1,25 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "external-brain"
+version = "0.9.1"
+description = "Local project items and memory for agents"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.30,<2"]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=6.2.1,<7"]
+
+[project.scripts]
+external-brain-mcp = "external_brain.mcp_server:main"
+
+[project.gui-scripts]
+external-brain = "external_brain.__main__:main"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff]
+line-length = 105
